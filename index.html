@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tools Hub - Your Ultimate Tools Collection</title>
+    <meta name="description" content="Discover the best tools for productivity, design, development, and more. Your ultimate tools collection.">
+    <meta name="keywords" content="tools, productivity, design, development, utilities, web tools">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Tools Hub">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => console.log('SW registered: ', registration))
+                    .catch(registrationError => console.log('SW registration failed: ', registrationError));
+            });
+        }
+    </script>
+</head>
+<body>
+    <!-- PWA Install Popup -->
+    <div id="pwa-install-popup" class="pwa-popup hidden">
+        <div class="pwa-popup-content">
+            <div class="pwa-popup-header">
+                <i class="fas fa-download"></i>
+                <h3>Install Tools Hub</h3>
+                <button id="pwa-close" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <p>Install our app for quick access to all your favorite tools!</p>
+            <div class="pwa-popup-buttons">
+                <button id="pwa-install" class="btn-primary">Install App</button>
+                <button id="pwa-later" class="btn-secondary">Maybe Later</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookies Popup -->
+    <div id="cookies-popup" class="cookies-popup hidden">
+        <div class="cookies-content">
+            <div class="cookies-text">
+                <i class="fas fa-cookie-bite"></i>
+                <span>We use cookies to enhance your experience and analyze site usage.</span>
+            </div>
+            <div class="cookies-buttons">
+                <button id="accept-cookies" class="btn-primary">Accept</button>
+                <button id="decline-cookies" class="btn-secondary">Decline</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <!-- Ad Banner -->
+        <div class="ad-banner">
+            <div class="ad-content">
+                <!-- AdsTerra Banner Ad Space -->
+                <div class="ad-placeholder">
+                    <span>Advertisement</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <a href="/" class="logo">
+                        <i class="fas fa-tools"></i>
+                        <span>Tools Hub</span>
+                    </a>
+                </div>
+                
+                <div class="nav-menu">
+                    <a href="/" class="nav-link active" data-page="home">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="/tools" class="nav-link" data-page="tools">
+                        <i class="fas fa-th-large"></i>
+                        <span>Tools</span>
+                    </a>
+                    <button id="search-btn" class="nav-link">
+                        <i class="fas fa-search"></i>
+                        <span>Search</span>
+                    </button>
+                    <button id="theme-toggle" class="nav-link">
+                        <i class="fas fa-moon"></i>
+                        <span>Theme</span>
+                    </button>
+                </div>
+
+                <div class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Search Popup -->
+    <div id="search-popup" class="search-popup hidden">
+        <div class="search-popup-content">
+            <div class="search-header">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search tools..." autocomplete="off">
+                </div>
+                <button id="search-close" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="search-results" id="search-results">
+                <div class="search-suggestions">
+                    <h4>Popular searches</h4>
+                    <div class="suggestion-tags">
+                        <span class="tag">Design</span>
+                        <span class="tag">Development</span>
+                        <span class="tag">Productivity</span>
+                        <span class="tag">AI</span>
+                        <span class="tag">Analytics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div id="home-page" class="page active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 class="hero-title">
+                            Discover the Best
+                            <span class="gradient-text">Tools</span>
+                            for Every Task
+                        </h1>
+                        <p class="hero-description">
+                            Your ultimate collection of productivity, design, development, and utility tools. 
+                            Find the perfect tool for any project.
+                        </p>
+                        <div class="hero-buttons">
+                            <button class="btn-primary" onclick="showPage('tools')">
+                                <i class="fas fa-rocket"></i>
+                                Explore Tools
+                            </button>
+                            <button class="btn-secondary" id="hero-search">
+                                <i class="fas fa-search"></i>
+                                Search Tools
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="hero-cards">
+                            <div class="hero-card">
+                                <i class="fas fa-palette"></i>
+                                <span>Design</span>
+                            </div>
+                            <div class="hero-card">
+                                <i class="fas fa-code"></i>
+                                <span>Development</span>
+                            </div>
+                            <div class="hero-card">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Analytics</span>
+                            </div>
+                            <div class="hero-card">
+                                <i class="fas fa-robot"></i>
+                                <span>AI Tools</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Most Used Tools Section -->
+            <section class="most-used-section">
+                <div class="container">
+                    <h2 class="section-title">
+                        <i class="fas fa-fire"></i>
+                        Your Most Used Tools
+                    </h2>
+                    <div id="most-used-tools" class="tools-grid">
+                        <!-- Most used tools will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categories Preview -->
+            <section class="categories-preview">
+                <div class="container">
+                    <h2 class="section-title">Browse by Category</h2>
+                    <div class="categories-grid" id="categories-grid">
+                        <!-- Categories will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features-section">
+                <div class="container">
+                    <h2 class="section-title">Why Choose Tools Hub?</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h3>Lightning Fast</h3>
+                            <p>Instant access to all your tools with smart caching and lazy loading.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h3>Curated Collection</h3>
+                            <p>Hand-picked tools with ratings and reviews from the community.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3>Mobile Ready</h3>
+                            <p>Works perfectly on all devices with PWA support for offline access.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>Privacy First</h3>
+                            <p>Your data stays local with secure browsing and no tracking.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Tools Page -->
+        <div id="tools-page" class="page">
+            <div class="container">
+                <div class="tools-header">
+                    <h1 class="page-title">All Tools</h1>
+                    <div class="tools-controls">
+                        <div class="filter-tabs" id="filter-tabs">
+                            <button class="filter-tab active" data-category="all">All</button>
+                            <!-- Category tabs will be populated by JavaScript -->
+                        </div>
+                        <div class="sort-dropdown">
+                            <select id="sort-select">
+                                <option value="popular">Most Popular</option>
+                                <option value="newest">Newest</option>
+                                <option value="rating">Highest Rated</option>
+                                <option value="name">Name A-Z</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tools-content">
+                    <div class="tools-grid" id="tools-grid">
+                        <!-- Tools will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <i class="fas fa-tools"></i>
+                        <span>Tools Hub</span>
+                    </a>
+                    <p>Your ultimate tools collection for productivity and creativity.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="/">Home</a></li>
+                            <li><a href="/tools">All Tools</a></li>
+                            <li><a href="#" onclick="showSearch()">Search</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Categories</h4>
+                        <ul id="footer-categories">
+                            <!-- Categories will be populated by JavaScript -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Tools Hub. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/tools.js"></script>
+    <script src="js/categories.js"></script>
+</body>
+</html>
