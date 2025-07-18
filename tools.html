@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tools Hub – Tools</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-xX2YbIW0+vjrOqRCGDpa2BkLomqKgJo0vvVuv5AO9M/dwZ0pniS3pSke1Mt2rt7NmBGG99nmHn7+4iO5+yacXA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Cookie Notification -->
+  <div id="cookie-banner" class="banner hidden">
+    <span>We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies.</span>
+    <button id="cookie-accept">Accept</button>
+  </div>
+
+  <!-- Adsterra Banner Placeholder -->
+  <div id="ad-banner" class="ad-banner">
+    <span>Advertisement</span>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="logo">Tools<span>Hub</span></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="tools.html">Tools</a>
+      <button id="theme-toggle" title="Toggle theme"><i class="fas fa-moon"></i></button>
+      <button id="search-open" title="Search"><i class="fas fa-search"></i></button>
+    </nav>
+  </header>
+
+  <!-- Page Title -->
+  <section class="tools-header">
+    <h1>All Tools</h1>
+    <div class="filters">
+      <select id="category-filter">
+        <option value="all">All Categories</option>
+        <option value="html">HTML</option>
+        <option value="css">CSS</option>
+        <option value="javascript">JavaScript</option>
+        <option value="json">JSON</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- Tools Grid -->
+  <section id="tools-grid" class="tools-grid"></section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; <span id="year"></span> ToolsHub. All rights reserved.</p>
+  </footer>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="search-close" class="close">&times;</button>
+      <input type="search" id="search-input" placeholder="Search tools...">
+      <ul id="search-results"></ul>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/main.js" type="module"></script>
+</body>
+</html>
