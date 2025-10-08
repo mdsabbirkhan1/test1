@@ -1,0 +1,19 @@
+[
+  {
+    "id": "1",
+    "name": "Space Runner",
+    "description": "Endless runner in space with obstacles and boosts.",
+    "url": "https://example.com/games/space-runner/",
+    "icon": "https://img.gamedistribution.com/bb65344d29f74da1bd1f41500d8b1dc2.jpg",
+    "category": "arcade"
+  },
+  {
+    "id": "2",
+    "name": "Puzzle Merge",
+    "description": "Relaxing number merge puzzle—reach the target score!",
+    "url": "https://example.com/games/puzzle-merge/",
+    "icon": "https://img.gamedistribution.com/bb65344d29f74da1bd1f41500d8b1dc2.jpg",
+    "category": "puzzle"
+  }
+]
+

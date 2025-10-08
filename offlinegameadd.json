@@ -1,0 +1,19 @@
+[
+  {
+    "id": "o1",
+    "name": "Offline Tetris",
+    "description": "Classic blocks game playable offline.",
+    "url": "/offline-games/tetris/index.html",
+    "icon": "/offlineicon/tetris.png",
+    "category": "arcade"
+  },
+  {
+    "id": "o2",
+    "name": "Solitaire Offline",
+    "description": "Play solitaire without internet.",
+    "url": "/offline-games/solitaire/index.html",
+    "icon": "/offlineicon/solitaire.png",
+    "category": "cards"
+  }
+]
+
