@@ -1,0 +1,14 @@
+:root{
+  --bg:#0f0f12; --fg:#eaeaea; --muted:#b7b7b7; --card:#18181c; --accent:#6c7cff;
+  --shadow: 0 8px 30px rgba(0,0,0,.35);
+}
+:root.light{ --bg:#ffffff; --fg:#0f0f12; --muted:#454545; --card:#f3f4f6; --accent:#4856ff; }
+*{ box-sizing:border-box }
+html,body{ height:100% }
+body{ margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; background:var(--bg); color:var(--fg); }
+.app{ min-height:100dvh; display:grid; place-items:center }
+.splash{ display:grid; gap:16px; place-items:center }
+.logo{ font-size:28px; font-weight:800; letter-spacing:.5px }
+.spinner{ width:42px; height:42px; border-radius:50%; border:4px solid #0000; border-top-color:var(--fg); border-left-color:var(--fg); animation:spin 900ms linear infinite }
+.tip{ color:var(--muted); font-size:14px }
+@keyframes spin{ to{ transform:rotate(360deg) } }

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PlayHub — Online Games</title>
+    <link rel="stylesheet" href="/online.css" />
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0f0f12" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo" role="img" aria-label="PlayHub">PlayHub</div>
+      <div class="controls">
+        <input id="searchInput" class="search" type="search" placeholder="Search games..." autocomplete="off" />
+        <button id="themeToggle" class="btn" aria-label="Toggle theme">🌓</button>
+        <button id="installBtn" class="btn" aria-label="Install app" hidden>⬇️</button>
+      </div>
+    </header>
+
+    <nav id="categories" class="categories" aria-label="Game categories"></nav>
+
+    <main>
+      <section id="recentSection" class="section hidden">
+        <h2>Recently Played</h2>
+        <div id="recentGrid" class="grid"></div>
+      </section>
+      <section>
+        <div id="gamesGrid" class="grid" aria-live="polite"></div>
+        <div id="sentinel" class="sentinel" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <div id="playerOverlay" class="overlay hidden" role="dialog" aria-modal="true">
+      <button id="closePlayer" class="close">✕</button>
+      <iframe id="gameFrame" title="Game player" allowfullscreen></iframe>
+    </div>
+
+    <script src="/pwa-install.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-database.js"></script>
+    <script src="/online.js" type="module"></script>
+  </body>
+  </html>
+
